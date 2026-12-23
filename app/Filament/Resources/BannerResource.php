@@ -108,10 +108,16 @@ class BannerResource extends Resource
                             FileUpload::make('image_desktop')->label('Imagen Desktop')
                                 ->disk('r2')
                                 ->directory('banners')
+                                ->helperText(fn (\Filament\Forms\Get $get) => $get('location') === 'home_hero'
+                                    ? 'Medida recomendada: 2400 × 900 px (horizontal, proporción 8:3). Deja el texto y el logo lejos de los bordes.'
+                                    : null)
                                 ->required(),
                             FileUpload::make('image_mobile')->label('Imagen Móvil (Opcional)')
                                 ->disk('r2')
-                                ->directory('banners'),
+                                ->directory('banners')
+                                ->helperText(fn (\Filament\Forms\Get $get) => $get('location') === 'home_hero'
+                                    ? 'Medida recomendada: 1080 × 1080 px (cuadrada). No subas aquí la imagen horizontal de escritorio: en celular se verá pequeña. Si la dejas vacía, se usa la de escritorio.'
+                                    : null),
                         ])->columns(2),
 
                         Forms\Components\Section::make('Textos Flotantes (Home Slider)')
